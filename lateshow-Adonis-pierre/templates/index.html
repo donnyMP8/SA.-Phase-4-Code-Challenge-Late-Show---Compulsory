@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Late Show Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+
+        .card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .appearance-list {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .appearance-item {
+            background: white;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+
+        .rating-stars {
+            color: #ffc107;
+            font-size: 1.2em;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .loading {
+            text-align: center;
+            color: #667eea;
+            font-size: 1.2em;
+            padding: 20px;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Late Show Management System</h1>
+
+        <div id="message"></div>
+
+        <!-- Create Appearance Form -->
+        <div class="section">
+            <h2>➕ Add New Guest Appearance</h2>
+            <form id="createAppearanceForm">
+                <div class="form-group">
+                    <label for="episodeSelect">Select Episode:</label>
+                    <select id="episodeSelect" required>
+                        <option value="">-- Choose Episode --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="guestSelect">Select Guest:</label>
+                    <select id="guestSelect" required>
+                        <option value="">-- Choose Guest --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="ratingInput">Rating (1-5):</label>
+                    <input type="number" id="ratingInput" min="1" max="5" required>
+                </div>
+                <button type="submit" class="btn">Create Appearance</button>
+            </form>
+        </div>
+
+        <!-- Episodes List -->
+        <div class="section">
+            <h2>📺 Episodes</h2>
+            <div id="episodesList" class="grid">
+                <div class="loading">Loading episodes...</div>
+            </div>
+        </div>
+
+        <!-- Guests List -->
+        <div class="section">
+            <h2>⭐ Guests</h2>
+            <div id="guestsList" class="grid">
+                <div class="loading">Loading guests...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5555';
+
+        // Show message
+        function showMessage(message, type = 'success') {
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = `<div class="message ${type}">${message}</div>`;
+            setTimeout(() => {
+                messageDiv.innerHTML = '';
+            }, 5000);
+        }
+
+        // Generate star rating
+        function generateStars(rating) {
+            return '⭐'.repeat(rating);
+        }
+
+        // Load all episodes
+        async function loadEpisodes() {
+            try {
+                const response = await fetch(`${API_URL}/episodes`);
+                const episodes = await response.json();
+                
+                const episodesDiv = document.getElementById('episodesList');
+                const episodeSelect = document.getElementById('episodeSelect');
+                
+                episodesDiv.innerHTML = '';
+                episodeSelect.innerHTML = '<option value="">-- Choose Episode --</option>';
+
+                episodes.forEach(episode => {
+                    // Add to display grid
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <h3>Episode ${episode.number}</h3>
+                        <p><strong>Date:</strong> ${episode.date}</p>
+                        <p><strong>ID:</strong> ${episode.id}</p>
+                        <button class="delete-btn" onclick="deleteEpisode(${episode.id})">🗑️ Delete Episode</button>
+                        <div id="episode-${episode.id}-appearances"></div>
+                    `;
+                    episodesDiv.appendChild(card);
+
+                    // Add to select dropdown
+                    const option = document.createElement('option');
+                    option.value = episode.id;
+                    option.textContent = `Episode ${episode.number} - ${episode.date}`;
+                    episodeSelect.appendChild(option);
+
+                    // Load detailed episode info
+                    loadEpisodeDetails(episode.id);
+                });
+            } catch (error) {
+                showMessage('Error loading episodes: ' + error.message, 'error');
+            }
+        }
+
+        // Load episode details with appearances
+        async function loadEpisodeDetails(episodeId) {
+            try {
+                const response = await fetch(`${API_URL}/episodes/${episodeId}`);
+                const episode = await response.json();
+                
+                const appearancesDiv = document.getElementById(`episode-${episodeId}-appearances`);
+                
+                if (episode.appearances && episode.appearances.length > 0) {
+                    appearancesDiv.innerHTML = `
+                        <div class="appearance-list">
+                            <strong>Guest Appearances:</strong>
+                            ${episode.appearances.map(app => `
+                                <div class="appearance-item">
+                                    <div><strong>${app.guest.name}</strong></div>
+                                    <div>${app.guest.occupation}</div>
+                                    <div class="rating-stars">${generateStars(app.rating)}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading episode details:', error);
+            }
+        }
+
+        // Load all guests
+        async function loadGuests() {
+            try {
+                const response = await fetch(`${API_URL}/guests`);
+                const guests = await response.json();
+                
+                const guestsDiv = document.getElementById('guestsList');
+                const guestSelect = document.getElementById('guestSelect');
+                
+                guestsDiv.innerHTML = '';
+                guestSelect.innerHTML = '<option value="">-- Choose Guest --</option>';
+
+                guests.forEach(guest => {
+                    // Add to display grid
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <h3>${guest.name}</h3>
+                        <p><strong>Occupation:</strong> ${guest.occupation}</p>
+                        <span class="badge">ID: ${guest.id}</span>
+                    `;
+                    guestsDiv.appendChild(card);
+
+                    // Add to select dropdown
+                    const option = document.createElement('option');
+                    option.value = guest.id;
+                    option.textContent = `${guest.name} (${guest.occupation})`;
+                    guestSelect.appendChild(option);
+                });
+            } catch (error) {
+                showMessage('Error loading guests: ' + error.message, 'error');
+            }
+        }
+
+        // Create new appearance
+        document.getElementById('createAppearanceForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const episodeId = document.getElementById('episodeSelect').value;
+            const guestId = document.getElementById('guestSelect').value;
+            const rating = document.getElementById('ratingInput').value;
+
+            try {
+                const response = await fetch(`${API_URL}/appearances`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        episode_id: parseInt(episodeId),
+                        guest_id: parseInt(guestId),
+                        rating: parseInt(rating)
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    showMessage(`✅ Appearance created successfully! ${data.guest.name} appeared on Episode ${data.episode.number}`, 'success');
+                    
+                    // Reset form
+                    document.getElementById('createAppearanceForm').reset();
+                    
+                    // Reload episodes to show new appearance
+                    loadEpisodes();
+                } else {
+                    const error = await response.json();
+                    showMessage('❌ Error: ' + (error.errors ? error.errors.join(', ') : 'Failed to create appearance'), 'error');
+                }
+            } catch (error) {
+                showMessage('❌ Error creating appearance: ' + error.message, 'error');
+            }
+        });
+
+        // Delete episode
+        async function deleteEpisode(episodeId) {
+            if (!confirm('Are you sure you want to delete this episode? This will also delete all associated appearances.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/episodes/${episodeId}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok || response.status === 204) {
+                    showMessage('✅ Episode deleted successfully!', 'success');
+                    loadEpisodes();
+                } else {
+                    const error = await response.json();
+                    showMessage('❌ Error: ' + (error.error || 'Failed to delete episode'), 'error');
+                }
+            } catch (error) {
+                showMessage('❌ Error deleting episode: ' + error.message, 'error');
+            }
+        }
+
+        // Initialize app
+        window.onload = () => {
+            loadEpisodes();
+            loadGuests();
+        };
+    </script>
+</body>
+</html>
